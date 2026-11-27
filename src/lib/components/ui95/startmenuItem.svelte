@@ -44,7 +44,6 @@
     style="height: {height}px;"
     onclick={(e) => {
       e.stopPropagation();
-      console.log(text);
       clicked(data);
     }}
   >
@@ -55,7 +54,7 @@
       style="height: {height * 0.7}px;"
     />
 
-    <p class="grow text-lg mx-3">{text}</p>
+    <p class="grow text-lg mx-3 text-nowrap">{text}</p>
     {#if isFolder}
       <div class="arrow-right absolute right-3"></div>
     {/if}
