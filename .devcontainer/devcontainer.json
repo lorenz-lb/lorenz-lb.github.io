@@ -2,7 +2,13 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/javascript-node
 {
 	"name": "GH-Pages",
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:latest",
+	"features": {
+		"ghcr.io/devcontainers/features/rust:1": {
+		"version": "latest",
+		"targets": "wasm32-unknown-unknown"
+		}
+	},
 	"forwardPorts": [
 		3000,
 		5173,
@@ -27,5 +33,6 @@
 				"svelte.svelte-vscode"
 			]
 		}
-	}
+	},
+	"postCreateCommand": "cargo install wasm-pack --locked"
 }

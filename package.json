@@ -1,38 +1,38 @@
 {
-	"name": "my-app",
-	"private": true,
-	"version": "0.0.1",
-	"type": "module",
-	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"build-wasm": "wasm-pack build --target web --out-dir ../src/lib/wasm_processor --no-typescript",
-		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
-		"deploy": "pnpm build && pnpx gh-pages -d build"
-	},
-	"devDependencies": {
-		"@catppuccin/tailwindcss": "^0.1.6",
-		"@sveltejs/adapter-auto": "^4.0.0",
-		"@sveltejs/adapter-static": "^3.0.8",
-		"@sveltejs/kit": "^2.22.0",
-		"@sveltejs/vite-plugin-svelte": "^5.1.0",
-		"@types/three": "^0.177.0",
-		"@webgpu/types": "^0.1.65",
-		"gh-pages": "^6.3.0",
-		"svelte": "^5.34.8",
-		"svelte-check": "^4.2.2",
-		"typescript": "^5.8.3",
-		"vite": "^6.3.5"
-	},
-	"dependencies": {
-		"@tailwindcss/line-clamp": "^0.4.4",
-		"@tailwindcss/vite": "^4.1.10",
-		"gl-matrix": "^3.4.4",
-		"tailwindcss": "^4.1.10",
-		"three": "^0.173.0",
-		"wasm-pack": "^0.13.1"
-	}
+  "name": "my-webpage",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "build-wasm": "wasm-pack build --target web --out-dir ../src/lib/wasm_processor --no-typescript",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
+    "deploy": "pnpm build && pnpx gh-pages -d build"
+  },
+  "devDependencies": {
+    "@catppuccin/tailwindcss": "^0.1.6",
+    "@sveltejs/adapter-auto": "^9.0.0",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@types/three": "^0.177.0",
+    "@webgpu/types": "^0.1.65",
+    "gh-pages": "^6.3.0",
+    "svelte": "^5.57.1",
+    "svelte-check": "^4.2.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@tailwindcss/line-clamp": "^0.4.4",
+    "@tailwindcss/vite": "^4.2.2",
+    "gl-matrix": "^3.4.4",
+    "tailwindcss": "^4.2.2",
+    "three": "^0.173.0",
+    "wasm-pack": "^0.15.1"
+  }
 }
