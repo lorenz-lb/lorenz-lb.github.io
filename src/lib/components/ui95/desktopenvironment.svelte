@@ -20,6 +20,7 @@
     ["mob", "mobilitymodels"],
     ["chx", "chexcel"],
     ["pond", "thepond"],
+    ["ma", "ma"],
   ]);
   const itemdataToProgramID = new Map<string, number>();
 
@@ -32,6 +33,7 @@
   import chexcel_item from "../../experiments/chexcel/item";
   import thepond_item from "../../experiments/thepond/item";
   import fontAtlas_item from "../../experiments/fontAtlas/item";
+  import ma from "../../experiments/ma/item";
 
   import error_item from "../ui95/errorMessage/item";
   let experiments: ItemData[] = [
@@ -42,6 +44,7 @@
     chexcel_item,
     thepond_item,
     fontAtlas_item,
+    ma,
   ];
   // add to url mapping
   experiments.forEach((x) => urlMapping.set(x.id.toLowerCase(), x.id));
