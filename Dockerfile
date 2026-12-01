@@ -5,8 +5,18 @@ FROM mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm AS base
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NVIM_INSTALL_DIR=/opt/nvim
-ENV XDG_CONFIG_HOME=/opt/xdg
 
+# Create a home for settings and configs 
+ENV HOME=/home/debian
+ENV XDG_CONFIG_HOME=/home/debian/.config
+RUN mkdir -p /home/debian/.config && \
+    mkdir -p /home/debian/.cache && \
+    mkdir -p /home/debian/.local && \
+    chmod -R 777 /home/debian && \
+    chown -R 1000:1000 /home/debian
+
+
+# essentials 
 RUN apt update && \
     apt install -y \
       git \
@@ -16,6 +26,7 @@ RUN apt update && \
       gzip \
       unzip \
       build-essential \
+      ripgrep \
       && apt clean && rm -rf /var/lib/apt/lists/*
 
 # install latest neovim (no apt)
