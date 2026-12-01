@@ -14,4 +14,5 @@ export interface ItemData {
 	link: string;
 	component: any;
 	type: FileType;
+	date: Date;
 }

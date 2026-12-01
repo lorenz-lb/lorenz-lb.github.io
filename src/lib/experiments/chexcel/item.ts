@@ -11,5 +11,5 @@ export default {
     tags: ["Excel"].toSorted(),
     link: `${base}/experiments/chexcel`,
     component: Chexcel,
-    type: FileType.Executable,
+    type: FileType.Document,
 } as ItemData;
