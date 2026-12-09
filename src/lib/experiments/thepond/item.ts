@@ -1,7 +1,7 @@
-import { base } from "$app/paths";
-import thumb from './thumb.png'
+import { resolve } from "$app/paths";
+import thumb from './thumb.png';
 import ThePond from "./thePond.svelte";
-import { type ItemData, FileType } from "$lib/types";
+import { type ItemData, FileType } from "#lib/types.ts";
 
 export default {
     id: "THEPOND",
@@ -9,7 +9,7 @@ export default {
     title: "The Pond",
     subtitle: "Just some fishing",
     tags: ["webgpu", "game"].toSorted(),
-    link: `${base}/experiments/thepond`,
+    link: resolve(`experiments/thepond`),
     component: ThePond,
     type: FileType.Executable,
 } as ItemData;

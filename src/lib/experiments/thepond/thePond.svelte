@@ -10,7 +10,7 @@
   import workgroupDispatch from "./img/gpu-workgroup-dispatch (Custom).png";
   import workgroup from "./img/gpu-workgroup.png";
   import pipeline from "./img/renderpipeline.png";
-  import { uiSettings } from "$lib/components/ui95/uiSettings.svelte";
+  import { uiSettings } from "#lib/components/ui95/uiSettings.svelte.js";
 
   let gpuAvailable: boolean = false;
 
@@ -117,7 +117,7 @@
           <a href="#webgpu-for-developing-games">WebGPU for developing games</a>
           <ul class="pb-1">
             <li>
-              <a href="#ecs---entity-component-system"
+              <a href="#ecs-entity-component-system"
                 >ECS - Entity Component System</a
               >
             </li>
@@ -1972,7 +1972,7 @@
 </main>
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../components/ui95/assets/ui95.css";
   a {
     color: var(--color-winblue-500);
   }

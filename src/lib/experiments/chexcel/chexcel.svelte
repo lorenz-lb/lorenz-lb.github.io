@@ -603,7 +603,7 @@ A = [1,2,3,4]; B = [1,1,1,1]
 </main>
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../components/ui95/assets/ui95.css";
 
   h1 {
     font-weight: bold;

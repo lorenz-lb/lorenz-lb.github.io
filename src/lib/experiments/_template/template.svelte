@@ -32,7 +32,7 @@
 </main>
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../components/ui95/assets/ui95.css";
 
   h2 {
     font-weight: bold;

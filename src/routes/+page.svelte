@@ -2,9 +2,9 @@
     import "../app.css";
     import { MediaQuery } from "svelte/reactivity";
     import { page } from "$app/state";
-    import { uiSettings } from "$lib/components/ui95/uiSettings.svelte";
+    import { uiSettings } from "#lib/components/ui95/uiSettings.svelte.js";
 
-    import Desktopenvironment from "$lib/components/ui95/desktopenvironment.svelte";
+    import Desktopenvironment from "#lib/components/ui95/desktopenvironment.svelte";
     let keys: string[] = $state([]);
     let dorender: boolean = $state(false);
     const large = new MediaQuery("min-width: 800px");

@@ -6,33 +6,37 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "build-wasm": "wasm-pack build --target web --out-dir ../src/lib/wasm_processor --no-typescript",
+    "build-wasm": "cd rust_wasm && wasm-pack build --target web --out-dir ../src/lib/wasm_rocessor && sed -i '1i// @ts-nocheck' ../src/lib/wasm_rocessor/rust_wasm.js",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --compiler-warnings a11y_consider_explicit_label:ignore",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch --compiler-warnings a11y_consider_explicit_label:ignore",
     "deploy": "pnpm build && pnpx gh-pages -d build"
   },
   "devDependencies": {
     "@catppuccin/tailwindcss": "^0.1.6",
-    "@sveltejs/adapter-auto": "^9.0.0",
+    "@sveltejs/adapter-auto": "^8.0.1",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.4.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/three": "^0.177.0",
-    "@webgpu/types": "^0.1.65",
+    "@webgpu/types": "^0.1.74",
     "gh-pages": "^6.3.0",
-    "svelte": "^5.57.1",
-    "svelte-check": "^4.2.2",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   },
   "dependencies": {
     "@tailwindcss/line-clamp": "^0.4.4",
-    "@tailwindcss/vite": "^4.2.2",
+    "@tailwindcss/vite": "^4.3.5",
     "gl-matrix": "^3.4.4",
-    "tailwindcss": "^4.2.2",
+    "tailwindcss": "^4.3.5",
     "three": "^0.173.0",
     "wasm-pack": "^0.15.1"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { removeAfterElement } from "$lib/util";
+  import { removeAfterElement } from "#lib/util.ts";
 
   interface StartmenuItemProps {
     id: number;

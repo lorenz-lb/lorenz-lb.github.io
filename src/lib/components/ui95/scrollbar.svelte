@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {clamp} from '$lib/util'
+  import {clamp} from '#lib/util.ts'
   let {scrollCallback, grabberSize} : {scrollCallback:(fraction:number)=> void, grabberSize:number} = $props();
 
   let mouseDown = $state(false);

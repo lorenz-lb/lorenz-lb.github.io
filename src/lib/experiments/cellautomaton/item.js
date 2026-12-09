@@ -1,5 +1,5 @@
-import { base } from "$app/paths";
-import thumb from './pix_cellular.png'
+import { resolve } from "$app/paths";
+import thumb from './pix_cellular.png';
 import Cellautomaton from "./cellautomaton.svelte";
 
 let name = 'Cellular automaton'
@@ -10,6 +10,6 @@ export default {
     title: name,
     subtitle: "little cellular action!",
     tags: ["wasm", "Generative Art"].toSorted(),
-    link: `${base}/experiments/cellautomaton`,
-    component: Cellautomaton,
+    link: resolve(`experiments/cellautomaton`),
+    component: Cellautomaton
 };

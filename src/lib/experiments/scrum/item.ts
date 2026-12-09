@@ -1,7 +1,7 @@
-import { base } from "$app/paths";
-import thumb from './thumb.png'
+import { resolve } from "$app/paths";
+import thumb from './thumb.png';
 import Scrum from "./scrum.svelte";
-import { type ItemData, FileType } from "$lib/types";
+import { type ItemData, FileType } from "#lib/types.ts";
 
 export default {
     id: "SCRUMCERT",
@@ -9,7 +9,7 @@ export default {
     title: 'Scrum Certificate.pdf',
     subtitle: "",
     tags: [].toSorted(),
-    link: `${base}/experiments/scrum`,
+    link: resolve(`experiments/scrum`),
     component: Scrum,
     type: FileType.Document,
 } as ItemData;

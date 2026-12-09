@@ -1,5 +1,5 @@
 <script module>
-  import { clamp } from "$lib/util";
+  import { clamp } from "#lib/util.ts";
   import { onMount } from "svelte";
 </script>
 

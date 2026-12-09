@@ -1,1 +1,2 @@
-export const prerender = process.env.NODE_ENV === 'production';
+export const prerender = import.meta.env.PROD;
+

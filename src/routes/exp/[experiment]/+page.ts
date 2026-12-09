@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { experiments } from '$lib/experiments/registry';
+import { experiments } from '#lib/experiments/registry.ts';
 import type { PageLoad } from './$types';
 
 export const prerender = true;

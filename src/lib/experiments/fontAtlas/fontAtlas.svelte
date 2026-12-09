@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Desktop from "$lib/components/ui95/desktop.svelte";
+  import Desktop from "#lib/components/ui95/desktop.svelte";
 
   let width: number = 32;
   let fontFamily: string = "Arial, sans-serif";
@@ -203,7 +203,7 @@
 </main>
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../components/ui95/assets/ui95.css";
 
   h2 {
     font-weight: bold;

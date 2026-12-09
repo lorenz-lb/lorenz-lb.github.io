@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import init, { init_logging, dottify } from "$lib/wasm_processor";
+  import init, { init_logging, dottify } from "#lib/wasm_processor";
   import banner from "./cenna_banner.png";
 
   // svelte-ignore non_reactive_update
@@ -123,11 +123,7 @@
         <p>
           I wanted to learn something new and heard of this magical
           &#10024;WASM&#10024; which I wanted to try out.
-          <a
-            class="link text-xl"
-            href="#fn01"
-            role="">*</a
-          >
+          <a id="fnref01" class="link text-xl" href="#fn01">*</a>
           <br />
           The only thing I knew was that WASM is compiled code running in the browser
           and that Rust can compile to WASM.
@@ -419,7 +415,7 @@
 </main>
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../components/ui95/assets/ui95.css";
 
   h2 {
     font-weight: bold;

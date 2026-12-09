@@ -4,7 +4,7 @@
     slime_init,
     slime_set_sim_data,
     slime_step,
-  } from "$lib/wasm_processor";
+  } from "#lib/wasm_processor";
 
   let canvas: HTMLCanvasElement;
   let isAnimating = false;

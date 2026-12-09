@@ -25,7 +25,7 @@
 		}
 	},
 	"remoteEnv": {
-		"CHOKIDAR_USEPOLLING": "1"
+		"CHOKIDAR_USEPOLLING": "false"
 	},
 	"customizations": {
 		"vscode": {
@@ -33,6 +33,5 @@
 				"svelte.svelte-vscode"
 			]
 		}
-	},
-	"postCreateCommand": "cargo install wasm-pack --locked"
+	}
 }

@@ -1,7 +1,7 @@
-import { base } from "$app/paths";
-import thumb from './pix_mobility.png'
+import { resolve } from "$app/paths";
+import thumb from './pix_mobility.png';
 import Mobility from "./mobility.svelte";
-import { type ItemData, FileType } from "$lib/types";
+import { type ItemData, FileType } from "#lib/types.ts";
 
 let name = 'Mobility Models'
 
@@ -11,7 +11,7 @@ export default {
     title: name,
     subtitle: "Some interactive mobility Models",
     tags: ["sim", "rust", "wasm"].toSorted(),
-    link: `${base}/experiments/mobility_models`,
+    link: resolve(`experiments/mobility_models`),
     component: Mobility,
     type: FileType.Executable,
 } as ItemData;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { uiSettings } from "$lib/components/ui95/uiSettings.svelte";
+  import { uiSettings } from "#lib/components/ui95/uiSettings.svelte.js";
   import certImage from "./ScrumCert.png"
 </script>
 
@@ -10,5 +10,5 @@
 </main>
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../components/ui95/assets/ui95.css";
 </style>

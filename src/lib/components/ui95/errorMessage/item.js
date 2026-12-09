@@ -1,5 +1,4 @@
-import { base } from "$app/paths";
-import thumb from '../assets/forbidden.ico'
+import thumb from '../assets/forbidden.ico';
 import ErrorMessage from "./errorMessage.svelte";
 
 let name = 'errormessage'

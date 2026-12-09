@@ -1,7 +1,7 @@
 <script lang="ts">
   import "../../../app.css";
   import { MediaQuery } from "svelte/reactivity";
-  import { uiSettings } from "$lib/components/ui95/uiSettings.svelte";
+  import { uiSettings } from "#lib/components/ui95/uiSettings.svelte.js";
 
   let { data } = $props();
 
@@ -82,7 +82,7 @@
 </div>
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../../lib/components/ui95/assets/ui95.css";
 
   .headbutton {
     border-width: 2px;

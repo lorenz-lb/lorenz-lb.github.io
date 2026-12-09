@@ -1,8 +1,8 @@
-import { base } from "$app/paths";
-import thumb from './thumb.png'
+import { resolve } from "$app/paths";
+import thumb from './thumb.png';
 // import module
 //import FontAtlas from './fontAtlas.svelte'
-import { type ItemData, FileType } from "$lib/types";
+import { type ItemData, FileType } from "#lib/types.ts";
 
 export default {
     id: "TEMPLATE",
@@ -10,7 +10,7 @@ export default {
     title: "TITLE",
     subtitle: "SUBTITLE",
     tags: ["TAG"].toSorted(),
-    link: `${base}/experiments/PATH`,
+    link: resolve(`experiments/PATH`),
     //component: FontAtlas,
     type: FileType.Executable,
 } as ItemData;

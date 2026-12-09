@@ -1,6 +1,6 @@
 
 import type { Component } from "svelte";
-import { FileType } from "$lib/types";
+import { FileType } from "#lib/types.ts";
 
 export type Program = {
   id: number;

@@ -1,7 +1,7 @@
-import { base } from "$app/paths";
-import thumb from './thumb.png'
+import { resolve } from "$app/paths";
+import thumb from './thumb.png';
 import Cv from "./cv.svelte";
-import { type ItemData, FileType } from "$lib/types";
+import { type ItemData, FileType } from "#lib/types.ts";
 
 export default {
     id: "CV",
@@ -9,7 +9,7 @@ export default {
     title: 'CV.txt',
     subtitle: "",
     tags: [].toSorted(),
-    link: `${base}/experiments/cv`,
+    link: resolve(`experiments/cv`),
     component: Cv,
     type: FileType.Document,
 } as ItemData;

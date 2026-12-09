@@ -1,27 +1,27 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { stutterFade } from "$lib/components/ui95/ui95Util";
-  import { uiSettings } from "$lib/components/ui95/uiSettings.svelte.js";
+  import { stutterFade } from "#lib/components/ui95/ui95Util.ts";
+  import { uiSettings } from "#lib/components/ui95/uiSettings.svelte.js";
   import StartmenuItem from "./startmenuItem.svelte";
   import ScreenSaver from "./screensaver.svelte";
   import type {
     DataManipulator,
     Program,
-  } from "$lib/components/ui95/ui95types";
+  } from "#lib/components/ui95/ui95types.ts";
   import Speechbubble from "./speechbubble.svelte";
-  import { FileType } from "$lib/types";
+  import { FileType } from "#lib/types.ts";
 
-  import msg_information from "$lib/components/ui95/assets/msg_information.png";
-  import start_icon from "$lib/components/ui95/assets/start_icon.png";
-  import links_icon from "$lib/components/ui95/assets/links.ico";
-  import programs_icon from "$lib/components/ui95/assets/programs.ico";
-  import suspend_icon from "$lib/components/ui95/assets/suspend.ico";
-  import documents_icon from "$lib/components/ui95/assets/documents.ico";
-  import github_icon from "$lib/components/ui95/assets/githubPixelated.png";
-  import linkedin_icon from "$lib/components/ui95/assets/linkedInPixelated.png";
-  import forbidden_icon from "$lib/components/ui95/assets/forbidden.ico";
-  import text_icon_smooth from "$lib/components/ui95/assets/font_smooth.png";
-  import text_icon_pixelated from "$lib/components/ui95/assets/font_pixelated.png";
+  import msg_information from "#lib/components/ui95/assets/msg_information.png";
+  import start_icon from "#lib/components/ui95/assets/start_icon.png";
+  import links_icon from "#lib/components/ui95/assets/links.ico";
+  import programs_icon from "#lib/components/ui95/assets/programs.ico";
+  import suspend_icon from "#lib/components/ui95/assets/suspend.ico";
+  import documents_icon from "#lib/components/ui95/assets/documents.ico";
+  import github_icon from "#lib/components/ui95/assets/githubPixelated.png";
+  import linkedin_icon from "#lib/components/ui95/assets/linkedInPixelated.png";
+  import forbidden_icon from "#lib/components/ui95/assets/forbidden.ico";
+  import text_icon_smooth from "#lib/components/ui95/assets/font_smooth.png";
+  import text_icon_pixelated from "#lib/components/ui95/assets/font_pixelated.png";
 
   interface HomebarProps {
     openPrograms: Program[];
@@ -376,7 +376,7 @@
 {/if}
 
 <style>
-  @import "$lib/components/ui95/assets/ui95.css";
+  @import "../../components/ui95/assets/ui95.css";
 
   .negative-push:active {
     border: var(--color-wininfo-200) solid;

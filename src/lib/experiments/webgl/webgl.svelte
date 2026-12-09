@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
+    import { browser } from '$app/env';
     import { onMount } from "svelte";
     import * as THREE from "three";
     import fragmentShader from './fragment.frag?raw'
@@ -17,14 +17,9 @@
                 "canvas",
             ) as HTMLCanvasElement;
             const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(
-                75,
-                canvas.width / canvas.height,
-                0.1,
-                1000,
-            );
+            const camera = new THREE.PerspectiveCamera(75, canvas.width / canvas.height, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas });
 
-            const renderer = new THREE.WebGLRenderer({ canvas: canvas });
             renderer.setSize(canvas.width, canvas.height);
             renderer.setAnimationLoop(animate);
 
@@ -34,18 +29,18 @@
                     diffuse: { value: new THREE.Color(0xffffff) },
                     resolution: { value: new THREE.Vector2(canvas.width,canvas.height) },
                 },
-                vertexShader: vertexShader,
-                fragmentShader: fragmentShader,
+                vertexShader,
+                fragmentShader
             });
 
 
             // ------- Mesh ------
-            material.uniforms.diffuse.value = new THREE.Color(0,1,0);
-            const geometry = new THREE.TorusGeometry(3,1,100,100);
-            const mesh = new THREE.Mesh(geometry,material);
+            material.uniforms.diffuse.value = new THREE.Color(0, 1, 0);
+
+            const geometry = new THREE.TorusGeometry(3, 1, 100, 100);
+            const mesh = new THREE.Mesh(geometry, material);
 
             scene.add(mesh);
-
             camera.position.z = 10;
 
             function animate() {

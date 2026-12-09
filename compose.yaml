@@ -12,7 +12,7 @@ services:
       - .:/workspace
 
     environment:
-      CHOKIDAR_USEPOLLING: "1"
+      CHOKIDAR_USEPOLLING: "false"
 
     ports:
       - "3000:3000"
