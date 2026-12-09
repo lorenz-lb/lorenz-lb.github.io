@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="../favicon.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>PortfolioOS - Lorenz Braun</title>
+		<link href="../_app/immutable/entry/start.BRXSGxJB.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DSaE53Mc.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B-jaImVN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BGIcD5eA.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CFBh0ljj.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.BcAQSZAI.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.Bk5So6DX.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/P3Pd_6ND.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DAxrSzTP.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.D94DBYFX.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/7.DVpw1Yr6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cb6rz7dU.js" rel="modulepreload">
+		
+		<link href="../_app/immutable/assets/app.Dzwn4maf.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/7.dOKAEyUd.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents" ><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><div id="openWindow" class="overflow-hidden absolute min-h-10 min-w-30 flex flex-col svelte-1wwz6x6" style="" role="region"><div role="region" id="windowHead" class="h-8 w-full flex flex-row justify-end items-center svelte-1wwz6x6"><p class="h-full w-full text-white flex justify-left items-center m-1 mx-2 overflow-hidden whitespace-nowrap break-keep font-bold"></p> <div class="flex-1 flex w-full h-[70%] items-center px-1"><div class="flex w-full h-full justify-end items-center mx-1"><button class="h-full aspect-square grid place-items-center text-black text-lg font-bold leading-0 button3d headbutton svelte-1wwz6x6"><div class="w-[90%] h-[100%] flex items-end" style="border:solid transparent 3px;"><hr class="w-[80%]" style="border: solid black 2px;"/></div></button> <button class="h-full aspect-square grid place-items-center text-black text-lg font-bold button3d headbutton svelte-1wwz6x6"><div class="w-[70%] h-[70%]" style="border:solid black 2px;border-top-width: 4px;"></div></button></div> <button class="headbutton svelte-1wwz6x6">X</button></div></div> <div class="flex-1 w-full flex flex-row overflow-hidden"><div class="flex-1 overflow-auto" style="font-family: Windows95, sans-serif; font-size: 14pt; "><!--[--><main class="flex mx-[1px]"><div class="min-h-screen p-8 space-y-10 overflow-hidden"><div class="space-y-10"><img src="/_app/immutable/assets/cenna_banner.D5Gq7KwN.png" class="mx-auto block"/> <h1 class="text-3xl font-bold text-center mb-8">Image dottification</h1> <section><p>The other day I saw a <a class="link" href="https://www.youtube.com/watch?v=YOwOAG3OQk8">Youtube video</a> in which the creator explained how to "Turn a Photo into a Color Dot Pattern
+          in Photoshop".
+          The visuals caught my eye, but eight and a half minutes for
+          each image?
+          (I am clearly ignoring the possibility to create a Photoshop
+          template in which you only have to swap images and have <b>many</b> more possibilities for image compositing right at your fingertips). <br/> So what's hindering me from creating a much worse and less feature-rich
+          pice of software in ten times the time I would need to buy, install
+          and use Photoshop?
+          Thats right, nothing! So let's get started and learn something.</p> <p>I wanted to learn something new and heard of this magical
+          ✨WASM✨ which I wanted to try out. <a id="fnref01" class="link text-xl" href="#fn01">*</a> <br/> The only thing I knew was that WASM is compiled code running in the browser
+          and that Rust can compile to WASM.
+          I won't go into detail on how to set up WASM and how to use it because there
+          are way better tutorials from people who know Rust and/or WebAssembly.
+          I will only talk shortly about the idea that I had regarding the
+          the structure of the (in the end quite small) Rust implementation.
+          After that I will bore you with some highly superficial things about image processing.</p></section> <div><ol><li id="fn01" role="doc-footnote"><a class="text-xl" role="doc-backlink" href="#fnref01">*</a> WASM is not *actually* magical. Nothing is. Except perhaps Unicorns,
+            love and CPU branch prediction.</li></ol></div> <section><h2 class="text-xl svelte-pqgznv">The Idea</h2> <p>We want to "lower" the image resolution by creating virtual round pixels (which actually consist of many normal pixels).
+          The color of those virtual round pixels corresponds to the average color of a corresponding region in
+          the original image.
+          Theoretically the shape is not restricted to circles.
+          In fact, there are <a class="link" href="https://www.imgonline.com.ua/eng/dot-pattern-effect.php">online tools</a> to create this effect with different shapes, for example, hearts.
+          With that, the program structure should be as follows:</p> <br/> <ol><li>1. Create a grid corresponding to the virtual pixels to save the
+            color</li> <li>2. Sample the original image evenly at each location in a way that
+            the final image looks good</li> <li>3. Create a new image with the correct dimensions</li> <li>4. Draw the desired shape (here only circles) side by side into the
+            new image</li></ol> <br/> <p>That's all! With that, you can reproduce the desired dotting effect.
+          The following is some very short surface-level theory on data
+          representation and image operations which I encountered while reading
+          about image manipulation. If you are not interested in this, jump
+          straight to the dottificator!</p> <br/> <button class="h-20 w-60 element3d button3d">Go to dottificator!</button></section> <section><h2 class="text-xl svelte-pqgznv">Some theory - Data Representation</h2> <p>An image consists of an 2D-Array of pixels.
+          Often when working with images you are using an abstraction that encapsulates an image into
+          an object or a struct with different methods or functions to act on
+          the image data.
+          Because of this the underlying representation of the data doesn't matter (most of the time).
+          If you are building a high performance, perhaps real-time, image processing application or library
+          like <a class="link" href="https://opencv.org/">opencv</a> those things
+          do matter, but just doing some transformations on an image to make it ✨pretty✨
+          and beat a time of eight and a half minutes you surely should not care
+          about underlying implementations.<br/> But, ignoring my own advice:<br/> Storing and accessing data has a major impact on performance.
+          Popular data-driven libraries such as <a class="link" href="https://numpy.org/doc/stable/reference/arrays.ndarray.html#internal-memory-layout-of-an-ndarray">numpy</a> often store data in a single contiguous block of memory, an array.
+          Additonaly information about how to access the data is saved.
+          In the case of numpy it's saved as so called strides.
+          
+          Let's say we have an 3x3 image saved in a numpy array of shape (3, 3).
+          The actual data is still stored in a single contiguous block.
+          The following demonstration shows exactly that.</p> <br/> <div class="w-full flex items-center content-center"><div class="w-full flex flex-col md:flex-row items-center justify-center p-8 md:p-12"><div class="w-full max-w-5xl flex flex-col md:flex-row items-stretch justify-center gap-6 md:gap-12"><div class="grow bg-blue-500 p-6 md:p-8 rounded-lg shadow-lg"><h4 class="text-white text-xl md:text-2xl font-bold mb-4">Abstraction</h4> <p class="text-white text-sm mb-4">The logical view of the data (as a grid).</p> <div class="grid grid-cols-3 gap-1 w-fit mx-auto"><!--[--><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">1</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">2</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">3</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">4</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">5</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">6</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">7</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">8</div><div class="w-15 h-15 bg-blue-300 text-center p-4 text-black font-bold text-lg rounded-md transition-colors duration-200 hover:bg-yellow-300">9</div><!--]--></div></div> <div class="grow bg-red-500 p-6 md:p-8 rounded-lg shadow-lg"><h4 class="text-white text-xl md:text-2xl font-bold mb-4">Memory</h4> <p class="text-white text-sm mb-4">The physical view of the data (as a linear array).</p> <div class="flex flex-wrap items-center justify-center p-4 bg-red-300 rounded-md"><!--[--><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">1<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">2<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">3<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">4<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">5<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">6<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">7<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">8<!--[0-->, <!--]--></div><div class="w-15 h-15 text-center p-4 text-black font-bold text-lg transition-colors duration-200 hover:bg-yellow-300">9<!--[-1--><!--]--></div><!--]--></div> <div class="items-center justify-center flex flex-col text-xl"><div class="grid grid-cols-2 w-full"><div class="p-2 text-right">Stride :</div> <div class="p-2">[3, 1]</div> <div class="p-2 text-right">Index :</div> <div class="p-2"></div> <div class="p-2 text-right">Offset :</div> <div class="p-2"></div></div></div></div></div></div></div></section> <section><h2 class="text-xl svelte-pqgznv">Some theory - Image Operations</h2> <p>In computervision there are many different operations to apply to an
+          image. Those operations can be categorized in three different
+          categories which each have different effects on performance:</p> <br/> <ul class="space-y-3"><li><b>Point operations:</b> Those operations act on only a single pixel,
+            for example inverting an image is considered an point operation because
+            each Pixel is mapped to its inverse value.</li> <li><b>Local operations:</b> Those act on a very local subset of pixels.
+            For example convolution in a CNN is local because each pixel is mapped
+            to a weighted average of pixels around itself.</li> <li><b>Global operations:</b> Image wide transformations like scaling, rotation
+            or translation are called global because each operation acts on all pixels
+            of the image.</li></ul> <br/> <p>Thus the operations necessar for the dottification are local
+          operations. For every virtual pixel a corresponding pixel neighborhood
+          in the original image is checked.</p></section></div> <hr/> <div class="flex flex-col md:flex-col justify-center items-center gap-4 mb-8 p-6 rounded-lg shadow-md"><h1 id="dottificator" class="text-3xl font-bold text-center mb-8">The Dottificator</h1> <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-8 p-6 rounded-lg shadow-md"><h3 class="text-xl">Image:</h3> <input type="file" accept="image/png, image/jpeg, image/gif" class="py-2 px-4 border border-gray-300 rounded-md bg-gray-50 text-gray-700"/> <h3 class="text-xl">DotSize:</h3> <input type="range" id="numberInput" value="6" min="2" max="100" step="2"/> <h3 class="text-xl">Dot Padding:</h3> <input type="range" id="numberInput" value="1" min="0" max="10" step="1"/></div> <button disabled="" class="py-2 px-4 rounded-md text-white font-semibold transition-colors duration-200 ease-in-out bg-gray-400 cursor-not-allowed"><!--[1-->Load WASM...<!--]--></button></div> <!--[-1--><!--]--> <!--[-1--><!--]--></div></main><!--]--></div></div></div><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_bl0rud = {
+						base: new URL("..", location).pathname.slice(0, -1),
+						version: "1796852779096"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../_app/immutable/entry/start.BRXSGxJB.js").then(async (kit) => {
+						kit.init(__sveltekit_bl0rud);
+						const app = await import("../_app/immutable/entry/app.BcAQSZAI.js");
+						kit.start(app, element, {
+							node_ids: [0, 3, 7],
+							data: [null,null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

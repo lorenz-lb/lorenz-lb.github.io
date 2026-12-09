@@ -1,0 +1,1 @@
+import{E as e,P as t,T as n,y as r}from"./B-jaImVN.js";function i(i,a){var o=e(),s=t(o);r(s,()=>a.children),n(i,o)}export{i as t};
